@@ -38,6 +38,7 @@ export const linkClicks = decengLink.table("link_clicks", {
   device_type: text("device_type").$type<Device>().notNull().default("unknown"),
   referrer: text("referrer"),
   clicked_at: moment("clicked_at").notNull().defaultNow(),
+  country: text("country"),
 }, (table) => [index("link_clicks_link_idx").on(table.link_id, table.clicked_at.desc())]);
 
 export const bioProfiles = decengLink.table("bio_profiles", {

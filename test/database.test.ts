@@ -69,6 +69,32 @@ describe("short links", () => {
     expect(await as(null, open, ["nothing-here", "mobile", null])).toEqual([{ url: null }]);
     expect(await as(andi, "select clicks from deceng_link_totals")).toEqual([{ clicks: 2 }]);
   });
+  it("count visits by day, device, site and country, for the owner alone", async () => {
+    await as(andi, insert, ["bazar", "https://example.com/bazar"]);
+    const [link] = await as<{ id: string }>(andi, "select id from deceng_link_links where slug = 'bazar'");
+    const visit = "select deceng_link_resolve('bazar', $1, $2, $3)";
+    for (const visitor of [["mobile", "l.instagram.com", "ID"], ["mobile", null, "ID"], ["desktop", "l.instagram.com", "CH"], ["tablet", null, "id; drop"]]) await as(null, visit, visitor);
+    await db.query("update deceng_link.link_clicks set clicked_at = now() - interval '20 days' where country = 'CH'");
+    type Stats = { stats: { total: number; days: { day: string; visits: number }[]; devices: unknown; referrers: unknown; countries: unknown } };
+    const read = async (who: typeof andi, days: number, zone = "Asia/Jakarta") => (await as<Stats>(who, "select deceng_link_stats($1, $2, $3) as stats", [link?.id, days, zone]))[0]?.stats;
+    const week = await read(andi, 7);
+    expect(week?.days).toHaveLength(7);
+    expect(week?.days.at(-1)?.visits).toBe(3);
+    expect(week).toMatchObject({ total: 3, devices: [{ name: "mobile", visits: 2 }, { name: "tablet", visits: 1 }], countries: [{ name: "ID", visits: 2 }, { name: null, visits: 1 }] });
+    const month = await read(andi, 30);
+    expect(month?.total).toBe(4);
+    expect(month?.days.reduce((sum, { visits }) => sum + visits, 0)).toBe(4);
+    expect(month?.referrers).toEqual([{ name: "l.instagram.com", visits: 2 }, { name: null, visits: 2 }]);
+    expect((await read(siti, 30))?.total).toBe(0);
+    await expect(read(andi, 5)).rejects.toThrow(/Unknown period/);
+    await expect(read(andi, 7, "Mars/Olympus")).rejects.toThrow(/time zone/);
+    await expect(as(null, "select deceng_link_stats($1)", [link?.id])).rejects.toThrow(/permission denied/);
+  });
+  it("end at 500 for one account", async () => {
+    await as(siti, "insert into deceng_link_links (slug, destination_url) select 'siti-' || n, 'https://example.com' from generate_series(1, 500) as n");
+    await expect(as(siti, insert, ["siti-lagi", "https://example.com"])).rejects.toThrow(/500 links/);
+    await as(siti, "delete from deceng_link_links");
+  });
   it("take their clicks along when they are deleted", async () => {
     await as(andi, "delete from deceng_link_links");
     expect((await db.query("select * from deceng_link.link_clicks")).rows).toEqual([]);
