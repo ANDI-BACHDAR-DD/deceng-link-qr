@@ -81,7 +81,7 @@ export function ImportQris({ onRead }: { onRead: (qris: Qris) => void }) {
         </form>
       </section>
       <section aria-label="Good to know" className="bento rounded-[28px] p-6 sm:p-7">
-        <dl className="divide-y [&_dd]:mt-1 [&_dd]:text-[14.5px] [&_dd]:leading-relaxed [&_dd]:text-muted [&_div]:py-4.5 first:[&_div]:pt-0 [&_dt]:font-semibold">
+        <dl className="divide-y [&_dd]:mt-1 [&_dd]:text-[14.5px] [&_dd]:leading-relaxed [&_dd]:text-muted [&_div]:py-4.5 [&_div:first-child]:pt-0 [&_dt]:font-semibold">
           <div><dt>The money goes where it always goes</dt><dd>Only the amount is added. Shop, account and provider stay exactly as printed on your sticker.</dd></div>
           <div><dt>Your QRIS stays on this device</dt><dd>The picture is read here and not uploaded. The code is remembered for next time, until you remove it.</dd></div>
           <div><dt>Try it once with a small amount</dt><dd>Payment apps decide for themselves which codes they take. Pay yourself Rp1.000 before you use it at the counter.</dd></div>
