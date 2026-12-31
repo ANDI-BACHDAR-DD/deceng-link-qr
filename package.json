@@ -1,6 +1,6 @@
 {
   "name": "deceng-link-qr",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "QR studio, QRIS amount converter, WhatsApp queue, short links, bio pages and self-destructing encrypted notes",
   "type": "module",
@@ -26,11 +26,13 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^1.97.0",
     "next": "^15.5.31",
+    "papaparse": "^5.7.2",
     "qrcode-generator": "^2.0.4",
     "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3",
+    "xlsx": "npm:@e965/xlsx@^0.20.3",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
@@ -38,6 +40,7 @@
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
