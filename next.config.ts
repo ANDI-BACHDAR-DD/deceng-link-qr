@@ -27,6 +27,14 @@ const config: NextConfig = {
     Object.assign(webpack.resolve.alias, { html2canvas: false, canvg: false, dompurify: false });
     return webpack;
   },
+  // Next.js reserves folders that begin with @, so the public addresses are written here.
+  async rewrites() {
+    return [
+      { source: "/@:username", destination: "/u/:username" },
+      { source: "/@:username/contact.vcf", destination: "/u/:username/contact.vcf" },
+      { source: "/@:username/avatar", destination: "/u/:username/avatar" },
+    ];
+  },
   async headers() {
     return [
       {
