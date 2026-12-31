@@ -20,13 +20,16 @@ export type Content = {
 const BARE_DOMAIN = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u;
 const PLACE = /^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/;
 
-function parseUrl(text: string): URL | null {
+export function parseUrl(text: string): URL | null {
   if (/\s/.test(text)) return null;
   const candidate = /^https?:\/\//i.test(text) ? text : BARE_DOMAIN.test(text) ? `https://${text}` : null;
   return candidate && URL.canParse(candidate) ? new URL(candidate) : null;
 }
 
-const wifiField = (text: string, field: string) => new RegExp(`(?:^WIFI:|;)${field}:((?:\\\\.|[^\\\\;])*)`, "i").exec(text)?.[1]?.replace(/\\(.)/g, "$1") ?? "";
+/** One field of a Wi-Fi login. */
+export function wifiField(text: string, field: string): string {
+  return new RegExp(`(?:^WIFI:|;)${field}:((?:\\\\.|[^\\\\;])*)`, "i").exec(text)?.[1]?.replace(/\\(.)/g, "$1") ?? "";
+}
 
 /** Works out what somebody pasted, and what a phone has to read to do something useful with it. */
 export function detect(raw: string): Content | null {
@@ -62,7 +65,7 @@ export function detect(raw: string): Content | null {
       payload: `https://www.google.com/maps/search/?api=1&query=${place[1]},${place[2]}`,
       label: "Place on the map",
       effect: `Opens Google Maps at ${place[1]}, ${place[2]}`,
-      tool: { slug: "qr-studio", offer: "Style the code" },
+      tool: { slug: "qr-studio", offer: "Add colours or a logo" },
     };
   }
   const phone = normalizePhone(text);
@@ -72,18 +75,18 @@ export function detect(raw: string): Content | null {
       payload: `https://wa.me/${phone}`,
       label: "WhatsApp number",
       effect: `Starts a chat with ${formatPhone(phone)}`,
-      tool: { slug: "whatsapp-ops", offer: "Write to many people" },
+      tool: { slug: "qr-studio", offer: "Add a message or a logo" },
     };
   }
   if (/^(?:mailto:)?[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(text)) {
     const address = text.replace(/^mailto:/i, "");
-    return { kind: "email", payload: `mailto:${address}`, label: "Email address", effect: `Starts an email to ${address}`, tool: { slug: "biolink", offer: "Make a contact card" } };
+    return { kind: "email", payload: `mailto:${address}`, label: "Email address", effect: `Starts an email to ${address}`, tool: { slug: "qr-studio", offer: "Make a contact card" } };
   }
   const url = parseUrl(text);
   if (url) {
     // The address as it was typed, because some sites care about every character of it.
     const payload = /^https?:\/\//i.test(text) ? text : `https://${text}`;
-    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, tool: { slug: "shortlinks", offer: "Shorten and count visits" } };
+    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, tool: { slug: "qr-studio", offer: "Add colours or a logo" } };
   }
-  return { kind: "text", payload: text, label: "Text", effect: "Shows this text, even without internet", tool: { slug: "secret-note", offer: "Send it as a secret instead" } };
+  return { kind: "text", payload: text, label: "Text", effect: "Shows this text, even without internet", tool: { slug: "qr-studio", offer: "Add colours or a logo" } };
 }

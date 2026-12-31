@@ -22,6 +22,11 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   outputFileTracingRoot: import.meta.dirname,
+  webpack(webpack: { resolve: { alias: Record<string, string | false> } }) {
+    // Parts of jsPDF that turn web pages into PDFs. Cards are drawn on a canvas, so nothing here calls them.
+    Object.assign(webpack.resolve.alias, { html2canvas: false, canvg: false, dompurify: false });
+    return webpack;
+  },
   async headers() {
     return [
       {

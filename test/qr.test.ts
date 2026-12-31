@@ -4,12 +4,13 @@ import { describe, expect, it } from "vitest";
 import { crc16 } from "@/lib/qr/crc16";
 import { detect } from "@/lib/qr/detect";
 import { toSvg } from "@/lib/qr/draw";
-import { encode, type Matrix } from "@/lib/qr/matrix";
+import { colourProblem, contrast, DEFAULT_LOOK, holeFor, levelFor, PALETTES, parseLook, type Look } from "@/lib/qr/look";
+import { alignments, encode, type Matrix } from "@/lib/qr/matrix";
 
 /** Draws the code the way it is saved, then reads it with a scanner that knows nothing about how it was made. */
-async function scan(matrix: Matrix | null, pixels = 640): Promise<string | undefined> {
+async function scan(matrix: Matrix | null, pixels = 640, look: Look = DEFAULT_LOOK): Promise<string | undefined> {
   if (!matrix) return undefined;
-  const { data, info } = await sharp(Buffer.from(toSvg(matrix))).resize(pixels, pixels).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(Buffer.from(toSvg(matrix, look))).resize(pixels, pixels).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const read = jsQR(new Uint8ClampedArray(data), info.width, info.height);
   return read ? new TextDecoder().decode(new Uint8Array(read.binaryData)) : undefined;
 }
@@ -38,6 +39,52 @@ describe("codes can be read by a scanner", () => {
   it("and gives up politely on a text no code can hold", () => {
     expect(encode("x".repeat(2331))).not.toBeNull();
     expect(encode("x".repeat(2332))).toBeNull();
+  });
+});
+
+describe("looks", () => {
+  // A dark disc with a hole in it, as busy as a simple logo.
+  const mark = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><circle cx="160" cy="160" r="155" fill="#4a2412"/><circle cx="160" cy="160" r="60" fill="#fff"/></svg>');
+  it.each(PALETTES.flatMap((palette) => (["rounded", "dots", "square"] as const).map((shape) => [palette.name, shape, palette] as const)))("%s in %s can be read, with and without a logo", async (_, shape, palette) => {
+    const logo = `data:image/png;base64,${(await sharp(mark).png().toBuffer()).toString("base64")}`;
+    const text = "WIFI:T:WPA;S:Kopi Tugu;P:tugu2026;;";
+    for (const look of [{ ...DEFAULT_LOOK, ...palette, shape }, { ...DEFAULT_LOOK, ...palette, shape, logo }]) expect(await scan(encode(text, levelFor(look)), 480, look)).toBe(text);
+    expect(colourProblem(palette)).toBeNull();
+  });
+  it("give a logo at most a sixteenth of the code, which level H can repair", () => {
+    for (let size = 21; size <= 177; size += 4) {
+      const hole = holeFor(size, "logo");
+      expect(hole % 2).toBe(1);
+      expect(hole ** 2 / size ** 2).toBeLessThan(0.0625);
+    }
+    expect(levelFor({ level: "L", logo: "x" })).toBe("H");
+    expect(levelFor({ level: "L", logo: null })).toBe("L");
+  });
+  it("warn about colours that scanners can't tell apart", () => {
+    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21);
+    expect(colourProblem({ ink: ["#000000", "#ffe0b0"], paper: "#ffffff" })).toMatch(/too close/);
+    expect(colourProblem({ ink: ["#ffffff", "#ffffff"], paper: "#000000" })).toMatch(/Light dots/);
+  });
+  it("come back from storage, and lose whatever doesn't belong there", () => {
+    const look: Look = { shape: "dots", ink: ["#111111", "#222222"], paper: "#fafafa", level: "Q", logo: null };
+    expect(parseLook(JSON.stringify(look))).toEqual(look);
+    expect(parseLook(JSON.stringify({ ink: ["red", '"/><script>'], paper: "url(x)", logo: "https://evil.example/x.png", level: "Z" }))).toEqual(DEFAULT_LOOK);
+    expect(parseLook("{")).toEqual(DEFAULT_LOOK);
+    expect(parseLook(null)).toEqual(DEFAULT_LOOK);
+  });
+});
+
+describe("the marks that are drawn whole", () => {
+  it("are where the encoder puts them, in every size of code", () => {
+    const seen = new Set<number>();
+    for (let length = 1; length <= 2331; length += 12) {
+      const code = encode("x".repeat(length));
+      if (!code || seen.has(code.size)) continue;
+      seen.add(code.size);
+      const dark = (x: number, y: number) => code.dark[y * code.size + x];
+      for (const { x, y } of alignments(code.size)) expect([dark(x, y), dark(x + 1, y), dark(x + 2, y), dark(x - 2, y - 2), dark(x - 1, y - 1)]).toEqual([1, 0, 1, 1, 0]);
+    }
+    expect(seen.size).toBeGreaterThan(36);
   });
 });
 

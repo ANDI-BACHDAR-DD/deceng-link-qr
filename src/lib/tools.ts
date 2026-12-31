@@ -30,7 +30,7 @@ export const TOOLS: readonly Tool[] = [
     steps: ["Choose what the code holds, from a link to a Wi-Fi login", "Set colours, the shape of the dots and a logo in the middle", "Save a PNG of 1024 pixels or an SVG", "Print a Wi-Fi or contact card for the table"],
     keywords: ["qr", "code", "kode", "generator", "logo", "wifi", "vcard", "kontak", "kartu", "cetak", "print", "svg", "png", "maps", "lokasi", "gradient", "warna"],
     phase: 2,
-    ready: false,
+    ready: true,
   },
   {
     slug: "qris-dynamic",
@@ -43,7 +43,7 @@ export const TOOLS: readonly Tool[] = [
     steps: ["Upload a photo of your static QRIS, or paste its text", "Type the bill, or tap +10k, +25k, +50k and +100k", "Show the code on the full screen, or save it as a picture", "Everything is worked out on your device"],
     keywords: ["qris", "nominal", "bayar", "pembayaran", "payment", "kasir", "cashier", "warung", "kafe", "umkm", "gopay", "ovo", "dana", "shopeepay", "rupiah", "emvco", "dinamis", "statis"],
     phase: 2,
-    ready: false,
+    ready: true,
   },
   {
     slug: "whatsapp-ops",

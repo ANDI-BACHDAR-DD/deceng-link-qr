@@ -21,5 +21,29 @@ export function encode(text: string, level: Level = "M"): Matrix | null {
   return { size, dark };
 }
 
-/** The three squares in the corners, which are drawn as one shape each. */
-export const isFinder = (x: number, y: number, size: number): boolean => (y < 7 && (x < 7 || x >= size - 7)) || (y >= size - 7 && x < 7);
+/** The three squares in the corners. */
+const isFinder = (x: number, y: number, size: number): boolean => (y < 7 && (x < 7 || x >= size - 7)) || (y >= size - 7 && x < 7);
+
+/** The middles of the smaller squares, which help a scanner with a bent or tilted code. The smallest codes have none. */
+export function alignments(size: number): { x: number; y: number }[] {
+  const version = (size - 17) / 4;
+  if (version < 2) return [];
+  const count = Math.floor(version / 7) + 2;
+  const step = version === 32 ? 26 : Math.ceil((size - 13) / (count * 2 - 2)) * 2;
+  const places = [6, ...Array.from({ length: count - 1 }, (_, index) => size - 7 - step * (count - 2 - index))];
+  return places.flatMap((y) => places.map((x) => ({ x, y }))).filter(({ x, y }) => !isFinder(x, y, size));
+}
+
+const marks = new Map<number, Uint8Array>();
+
+/** Whether a module belongs to one of the marks that scanners look for first. Those are drawn whole, never dot by dot. */
+export function isMark(x: number, y: number, size: number): boolean {
+  let map = marks.get(size);
+  if (!map) {
+    map = new Uint8Array(size * size);
+    for (let row = 0; row < size; row += 1) for (let column = 0; column < size; column += 1) if (isFinder(column, row, size)) map[row * size + column] = 1;
+    for (const mark of alignments(size)) for (let row = mark.y - 2; row <= mark.y + 2; row += 1) map.fill(1, row * size + mark.x - 2, row * size + mark.x + 3);
+    marks.set(size, map);
+  }
+  return map[y * size + x] === 1;
+}
