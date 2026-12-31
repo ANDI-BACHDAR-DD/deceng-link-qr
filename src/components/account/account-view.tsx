@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/input";
 import { cloud, cloudConfigured } from "@/lib/supabase";
@@ -63,11 +63,11 @@ function Profile() {
           </form>
           <p role="status" className="mt-2 min-h-5 text-[13px] text-muted">{status}</p>
           <dl className="mt-4 divide-y border-y text-[15px]">
-            {[
+            {([
               ["Short links", (totals?.links ?? 0).toLocaleString("en-US")],
               ["Visits to them", (totals?.clicks ?? 0).toLocaleString("en-US")],
-              ["Bio page", totals?.username ? `/@${totals.username}` : "None yet"],
-            ].map(([label, value]) => <div key={label} className="flex justify-between gap-4 py-3.5"><dt className="text-muted">{label}</dt><dd className="font-mono tabular-nums">{value}</dd></div>)}
+              ["Bio page", totals?.username ? <a key="bio" href={`/@${totals.username}`} className="underline decoration-line-strong underline-offset-4 hover:decoration-ink">/@{totals.username}</a> : "None yet"],
+            ] satisfies [string, ReactNode][]).map(([label, value]) => <div key={label} className="flex justify-between gap-4 py-3.5"><dt className="text-muted">{label}</dt><dd className="font-mono tabular-nums">{value}</dd></div>)}
           </dl>
         </>
       )}
