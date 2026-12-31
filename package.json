@@ -1,6 +1,6 @@
 {
   "name": "deceng-link-qr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "QR studio, QRIS amount converter, WhatsApp queue, short links, bio pages and self-destructing encrypted notes",
   "type": "module",
@@ -23,6 +23,7 @@
     "cmdk": "^1.1.1",
     "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.4",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.97.0",
     "next": "^15.5.31",
     "qrcode-generator": "^2.0.4",
