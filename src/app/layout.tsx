@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: SITE.short, statusBarStyle: "black-translucent" },
   // Numbers that people type here are for WhatsApp. Phones should not turn them into call links.
   formatDetection: { telephone: false },
-  openGraph: { title: SITE.name, description: SITE.description, type: "website" },
+  openGraph: { title: SITE.name, description: SITE.description, type: "website", siteName: SITE.name, images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline.toLowerCase()}` }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#080a0f", width: "device-width", initialScale: 1, viewportFit: "cover" };

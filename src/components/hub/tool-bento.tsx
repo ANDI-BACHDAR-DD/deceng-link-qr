@@ -24,7 +24,7 @@ function Compartment({ tool }: { tool: Tool }) {
       <div className={cn("relative mt-6", tool.slug === "biolink" && "-mx-5 -mb-5 border-t bg-raised p-5 sm:-mx-6 sm:mt-0 sm:-mb-6 sm:p-6", wide && "lg:mt-0 lg:w-[340px]")}>
         <h3 className="flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.03em]"><ToolIcon slug={tool.slug} className="size-5 text-hue-ink" />{tool.name}</h3>
         <p className="mt-1.5 text-[14.5px] leading-relaxed text-pretty text-muted">{tool.summary}</p>
-        <p className="mt-3 text-[13px] text-faint">{tool.ready ? "Ready" : `Coming in phase ${tool.phase}`}, {tool.guest ? "no account needed" : "with a free account"}</p>
+        <p className="mt-3 text-[13px] text-faint">{tool.guest ? "No account needed" : "With a free account"}</p>
       </div>
     </Link>
   );

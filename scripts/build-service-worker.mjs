@@ -9,7 +9,7 @@ const walk = (folder) =>
 
 const files = [
   ...walk(".next/static/").filter((file) => !file.endsWith(".map")).map((file) => `/_next/${file.slice(".next/".length)}`),
-  ...walk("public/").filter((file) => file !== "public/sw.js").map((file) => file.slice("public".length)),
+  ...walk("public/").filter((file) => !["public/sw.js", "public/og.png"].includes(file)).map((file) => file.slice("public".length)),
 ].map((file) => encodeURI(file)).sort();
 
 /** @type {{ routes: Record<string, unknown> }} */

@@ -32,7 +32,7 @@ export function wifiPayload({ name, password, security, hidden }: Fields["wifi"]
   return `WIFI:T:${security};S:${escapeWifi(name)};${secret}${hidden ? "H:true;" : ""};`;
 }
 
-const escapeCard = (value: string) => value.trim().replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+export const escapeCard = (value: string) => value.trim().replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
 
 /** vCard 3.0, the version that iPhone and Android cameras both save without a question. */
 export function vcard({ name, phone, email, company, website }: Fields["contact"]): string {

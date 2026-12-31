@@ -1,6 +1,6 @@
 {
   "name": "deceng-link-qr",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "description": "QR studio, QRIS amount converter, WhatsApp queue, short links, bio pages and self-destructing encrypted notes",
   "type": "module",

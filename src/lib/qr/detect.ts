@@ -87,7 +87,7 @@ export function detect(raw: string): Content | null {
   if (url) {
     // The address as it was typed, because some sites care about every character of it.
     const payload = /^https?:\/\//i.test(text) ? text : `https://${text}`;
-    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, offers: [STYLE] };
+    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, offers: [{ slug: "shortlinks", offer: "Shorten and count visits" }, STYLE] };
   }
   return { kind: "text", payload: text, label: "Text", effect: "Shows this text, even without internet", offers: [{ slug: "secret-note", offer: "Send it as a secret" }, STYLE] };
 }
