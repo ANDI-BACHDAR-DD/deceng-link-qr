@@ -2,8 +2,7 @@
 
 import { Contact, Link2, MapPin, MessageCircle, TextCursorInput, Wifi, type LucideIcon } from "lucide-react";
 import { RadioGroup } from "radix-ui";
-import { useId, type ComponentProps } from "react";
-import { Field } from "@/components/ui/input";
+import { Area, Field } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
 import { SwitchField } from "@/components/ui/switch";
 import type { ContentType, Fields, Security } from "@/lib/qr/payload";
@@ -17,16 +16,6 @@ const TYPES: readonly { type: ContentType; name: string; icon: LucideIcon }[] = 
   { type: "place", name: "Place", icon: MapPin },
   { type: "text", name: "Text", icon: TextCursorInput },
 ];
-
-function Area({ label, ...props }: ComponentProps<"textarea"> & { label: string }) {
-  const id = useId();
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-muted">{label}</label>
-      <textarea id={id} rows={3} className="block max-h-[260px] min-h-[96px] w-full resize-none rounded-xl border border-line-strong bg-canvas px-3.5 py-3 text-base leading-relaxed outline-none [field-sizing:content] placeholder:text-faint hover:border-faint focus:border-indigo sm:text-[15px]" {...props} />
-    </div>
-  );
-}
 
 export function ContentForm({ type, onType, fields, onFields, problem }: { type: ContentType; onType: (type: ContentType) => void; fields: Fields; onFields: (fields: Fields) => void; problem: string | null }) {
   const { link, wifi, contact, whatsapp, place, text } = fields;

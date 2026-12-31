@@ -2,14 +2,14 @@
 
 QR codes, QRIS with the amount filled in, WhatsApp messages from a spreadsheet, short links, bio pages and notes that destroy themselves, in one app. Sister app of [Deceng PDF](https://deceng-pdf.vercel.app) and [Deceng Media](https://deceng-media.vercel.app).
 
-> **Status: phase 2 of 4.** QR studio and QRIS with amount are ready, along with the start page, accounts and the installable app. The WhatsApp queue and secret notes arrive in phase 3, short links and bio pages in phase 4, and their pages say so.
+> **Status: phase 3 of 4.** QR studio, QRIS with amount, the WhatsApp queue and secret notes are ready. Short links and bio pages arrive in phase 4, and their pages say so.
 
 | Tool | What it does | Account | Phase |
 |---|---|---|---|
 | QR studio | Codes with your colours and logo, PNG, SVG and printable table cards | No | 2, ready |
 | QRIS with amount | Turns a static merchant QRIS into one with the bill filled in, on a keypad for the counter | No | 2, ready |
-| WhatsApp queue | Chat without saving a number, or work through an Excel or CSV list | No | 3 |
-| Secret note | AES-256-GCM in the browser, readable once | No | 3 |
+| WhatsApp queue | Chat without saving a number, or work through an Excel or CSV list | No | 3, ready |
+| Secret note | AES-256-GCM in the browser, readable once | No | 3, ready |
 | Short links | Editable links with visits by day, device and site | Yes | 4 |
 | Bio page | `/@username` with links and a contact card | Yes | 4 |
 

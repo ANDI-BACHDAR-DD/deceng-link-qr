@@ -31,7 +31,6 @@ export function Composer() {
   const payload = content?.payload ?? SITE.url;
   const matrix = useMemo(() => encode(payload), [payload]);
   const last = useMemo(() => matrix ?? encode(SITE.url), [matrix]);
-  const tool = content ? toolBySlug(content.tool.slug) : undefined;
   const problem = !matrix ? "This is too long for a QR code. Shorten it to about 2,000 characters, or put it online and paste the link." : content?.warning;
   const effect = content?.effect ?? "Opens this studio on another phone";
   const usable = matrix !== null && !problem;
@@ -67,9 +66,11 @@ export function Composer() {
           <div className="rounded-[20px] border border-line-strong bg-well transition-colors focus-within:border-indigo">
             <textarea id={id} value={text} onChange={(event) => setText(event.target.value)} rows={2} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Paste or type here" aria-describedby={`${id}-found`} className="block max-h-[240px] min-h-[68px] sm:min-h-[84px] w-full resize-none bg-transparent px-4 pt-4 pb-2 font-mono text-base leading-relaxed outline-none [field-sizing:content] placeholder:text-faint sm:px-5" />
             <div className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 px-4 pb-3 sm:px-5">
-              <p id={`${id}-found`} role="status" className="text-sm">{content ? <><span className="font-semibold">{content.label}</span></> : <span className="text-faint">Nothing leaves your device</span>}</p>
-              {tool && content ? (
-                <Link href={`/tools/${tool.slug}`} onClick={() => useDraft.getState().set(text)} data-hue={tool.hue} className="-mr-1.5 ml-auto flex h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-hue-ink transition-colors hover:bg-raised-2"><ToolIcon slug={tool.slug} className="hidden size-4 sm:block" />{content.tool.offer}</Link>
+              <p id={`${id}-found`} role="status" className="text-sm">{content ? <span className="font-semibold">{content.label}</span> : <span className="text-faint">Nothing leaves your device</span>}</p>
+              {content ? (
+                <div className="-mr-1.5 ml-auto flex flex-wrap justify-end">
+                  {content.offers.map(({ slug, offer }) => <Link key={slug} href={`/tools/${slug}`} onClick={() => useDraft.getState().set(text)} data-hue={toolBySlug(slug)?.hue} className="flex h-10 items-center gap-2 rounded-xl px-2.5 text-[13.5px] font-semibold text-hue-ink transition-colors hover:bg-raised-2 sm:px-3"><ToolIcon slug={slug} className="hidden size-4 sm:block" />{offer}</Link>)}
+                </div>
               ) : null}
             </div>
           </div>

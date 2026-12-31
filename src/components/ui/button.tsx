@@ -13,6 +13,7 @@ const buttonVariants = cva(
         primary: "bg-indigo-deep text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_28px_-12px_rgb(99_102_241/0.8)] hover:bg-indigo-deeper",
         // Dark on emerald: white would be hard to read on it.
         emerald: "bg-emerald text-[#03150e] shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_28px_-14px_rgb(16_185_129/0.9)] hover:bg-[#1cc991]",
+        rose: "bg-[#be123c] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_10px_28px_-12px_rgb(244_63_94/0.8)] hover:bg-[#9f1239]",
         secondary: "border border-line-strong bg-track text-ink hover:bg-raised-2",
         ghost: "text-muted hover:bg-raised-2 hover:text-ink",
         ink: "bg-ink text-canvas hover:opacity-90",

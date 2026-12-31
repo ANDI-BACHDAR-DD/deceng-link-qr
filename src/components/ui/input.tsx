@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export function Field({ label, hint, className, ...props }: ComponentProps<"input"> & { label: string; hint?: string }) {
@@ -15,5 +15,16 @@ export function Field({ label, hint, className, ...props }: ComponentProps<"inpu
       />
       {hint ? <span className="mt-1.5 block text-xs text-faint">{hint}</span> : null}
     </label>
+  );
+}
+
+export function Area({ label, hint, className, ...props }: ComponentProps<"textarea"> & { label: string; hint?: string }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-muted">{label}</label>
+      <textarea id={id} rows={3} className={cn("block max-h-[320px] min-h-[96px] w-full resize-none rounded-xl border border-line-strong bg-canvas px-3.5 py-3 text-base leading-relaxed text-ink outline-none [field-sizing:content] placeholder:text-faint hover:border-faint focus:border-hue sm:text-[15px]", className)} {...props} />
+      {hint ? <p className="mt-1.5 text-xs text-faint">{hint}</p> : null}
+    </div>
   );
 }

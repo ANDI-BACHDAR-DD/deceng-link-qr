@@ -56,7 +56,7 @@ export const TOOLS: readonly Tool[] = [
     steps: ["Type a number any way you like, and open the chat", "Open an Excel or CSV file with your contacts", "Write one message with blanks such as {{nama}} and {{bib}}", "Tap through the list, and see who has had theirs"],
     keywords: ["whatsapp", "wa", "chat", "pesan", "message", "blast", "bulk", "excel", "xlsx", "csv", "nomor", "kontak", "peserta", "panitia", "undangan", "invitation"],
     phase: 3,
-    ready: false,
+    ready: true,
   },
   {
     slug: "shortlinks",
@@ -95,7 +95,7 @@ export const TOOLS: readonly Tool[] = [
     steps: ["Write the note, and choose how long it may wait", "Your browser encrypts it before anything is sent", "Send the link to one person", "The note is deleted the moment it is opened"],
     keywords: ["secret", "rahasia", "note", "catatan", "password", "sandi", "pin", "encrypt", "enkripsi", "aes", "burn", "hapus", "private", "sekali baca"],
     phase: 3,
-    ready: false,
+    ready: true,
   },
 ];
 

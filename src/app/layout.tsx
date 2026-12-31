@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/shell/app-shell";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -35,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme="dark" suppressHydrationWarning className={`${jakarta.variable} ${jetbrains.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
-        <AppShell>{children}</AppShell>
+        {children}
       </body>
     </html>
   );

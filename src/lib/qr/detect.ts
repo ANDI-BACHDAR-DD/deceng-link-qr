@@ -13,10 +13,11 @@ export type Content = {
   effect: string;
   /** Something that stops the code from working. */
   warning?: string;
-  /** The tool that does more with this kind of content. */
-  tool: { slug: ToolSlug; offer: string };
+  /** The tools that do more with this kind of content, the best one first. */
+  offers: readonly { slug: ToolSlug; offer: string }[];
 };
 
+const STYLE = { slug: "qr-studio", offer: "Add colours or a logo" } as const;
 const BARE_DOMAIN = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u;
 const PLACE = /^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/;
 
@@ -44,7 +45,7 @@ export function detect(raw: string): Content | null {
       label: "QRIS payment code",
       effect: "Opens a payment in any app that takes QRIS",
       ...(intact ? {} : { warning: "The checksum at the end doesn't match, so payment apps will refuse this code. Copy it again, all of it." }),
-      tool: { slug: "qris-dynamic", offer: "Fill in the amount" },
+      offers: [{ slug: "qris-dynamic", offer: "Fill in the amount" }],
     };
   }
   if (/^WIFI:/i.test(text)) {
@@ -55,7 +56,7 @@ export function detect(raw: string): Content | null {
       label: "Wi-Fi login",
       effect: name ? `Joins the network ${name}` : "Joins a network",
       ...(name ? {} : { warning: "The name of the network is missing. It goes after S:" }),
-      tool: { slug: "qr-studio", offer: "Turn it into a table card" },
+      offers: [{ slug: "qr-studio", offer: "Turn it into a table card" }],
     };
   }
   const place = PLACE.exec(text);
@@ -65,7 +66,7 @@ export function detect(raw: string): Content | null {
       payload: `https://www.google.com/maps/search/?api=1&query=${place[1]},${place[2]}`,
       label: "Place on the map",
       effect: `Opens Google Maps at ${place[1]}, ${place[2]}`,
-      tool: { slug: "qr-studio", offer: "Add colours or a logo" },
+      offers: [STYLE],
     };
   }
   const phone = normalizePhone(text);
@@ -75,18 +76,18 @@ export function detect(raw: string): Content | null {
       payload: `https://wa.me/${phone}`,
       label: "WhatsApp number",
       effect: `Starts a chat with ${formatPhone(phone)}`,
-      tool: { slug: "qr-studio", offer: "Add a message or a logo" },
+      offers: [{ slug: "whatsapp-ops", offer: "Write to this number" }, STYLE],
     };
   }
   if (/^(?:mailto:)?[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(text)) {
     const address = text.replace(/^mailto:/i, "");
-    return { kind: "email", payload: `mailto:${address}`, label: "Email address", effect: `Starts an email to ${address}`, tool: { slug: "qr-studio", offer: "Make a contact card" } };
+    return { kind: "email", payload: `mailto:${address}`, label: "Email address", effect: `Starts an email to ${address}`, offers: [{ slug: "qr-studio", offer: "Make a contact card" }] };
   }
   const url = parseUrl(text);
   if (url) {
     // The address as it was typed, because some sites care about every character of it.
     const payload = /^https?:\/\//i.test(text) ? text : `https://${text}`;
-    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, tool: { slug: "qr-studio", offer: "Add colours or a logo" } };
+    return { kind: "link", payload, label: "Link", effect: `Opens ${url.hostname.replace(/^www\./, "")}`, offers: [STYLE] };
   }
-  return { kind: "text", payload: text, label: "Text", effect: "Shows this text, even without internet", tool: { slug: "qr-studio", offer: "Add colours or a logo" } };
+  return { kind: "text", payload: text, label: "Text", effect: "Shows this text, even without internet", offers: [{ slug: "secret-note", offer: "Send it as a secret" }, STYLE] };
 }

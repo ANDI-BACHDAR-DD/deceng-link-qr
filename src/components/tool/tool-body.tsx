@@ -10,6 +10,8 @@ const Waiting = () => <div className="min-h-[70dvh]" />;
 const READY: Partial<Record<ToolSlug, ComponentType>> = {
   "qr-studio": dynamic(() => import("./studio/studio-tool").then((module) => module.StudioTool), { ssr: false, loading: Waiting }),
   "qris-dynamic": dynamic(() => import("./qris/qris-tool").then((module) => module.QrisTool), { ssr: false, loading: Waiting }),
+  "whatsapp-ops": dynamic(() => import("./whatsapp/whatsapp-tool").then((module) => module.WhatsAppTool), { ssr: false, loading: Waiting }),
+  "secret-note": dynamic(() => import("./secret/secret-tool").then((module) => module.SecretTool), { ssr: false, loading: Waiting }),
 };
 
 export function ToolBody({ slug }: { slug: ToolSlug }) {
