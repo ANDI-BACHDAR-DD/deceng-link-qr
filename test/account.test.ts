@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { explain } from "@/components/account/auth-form";
+import { explain } from "@/lib/account-errors";
 
 describe("messages of the account server", () => {
   it.each([
