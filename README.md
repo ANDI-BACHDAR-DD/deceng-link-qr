@@ -105,7 +105,7 @@ npm run dev
 
 There is no service-role key and no database password: the policies and functions above do that work. Apply the migrations in order with the Supabase CLI or the SQL editor.
 
-For sign-in, add `https://<your site>/auth/callback` to the redirect URLs in Supabase under Authentication, URL Configuration. The button for Google appears by itself once Google is switched on there. The mail server that comes with Supabase is meant for testing and has a low limit, so connect one of your own before you invite others.
+For sign-in, add `https://<your site>/auth/callback` to the redirect URLs in Supabase under Authentication, URL Configuration. The button for Google appears by itself once Google is switched on there. **The mail server that comes with Supabase only writes to members of your Supabase organisation, twice an hour.** Nobody else can create an account with an email address until you [connect a mail server of your own](https://supabase.com/docs/guides/auth/auth-smtp) or switch on Google.
 
 ```bash
 npm run typecheck && npm run lint && npm test && npm run build
