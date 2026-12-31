@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/input";
 import { cloud, cloudConfigured } from "@/lib/supabase";
 import { useAccount } from "@/stores/account";
-import { AuthForm, explain } from "./auth-form";
+import { explain } from "@/lib/account-errors";
+import { AuthForm } from "./auth-form";
 
 function NewPassword({ onDone }: { onDone: () => void }) {
   const [message, setMessage] = useState<string | null>(null);
