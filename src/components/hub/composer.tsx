@@ -12,6 +12,7 @@ import { encode } from "@/lib/qr/matrix";
 import { save } from "@/lib/save";
 import { SITE } from "@/lib/site";
 import { toolBySlug } from "@/lib/tools";
+import { useDraft } from "@/stores/draft";
 import { useUi } from "@/stores/ui";
 
 const EXAMPLES = [
@@ -68,7 +69,7 @@ export function Composer() {
             <div className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 px-4 pb-3 sm:px-5">
               <p id={`${id}-found`} role="status" className="text-sm">{content ? <><span className="font-semibold">{content.label}</span></> : <span className="text-faint">Nothing leaves your device</span>}</p>
               {tool && content ? (
-                <Link href={`/tools/${tool.slug}`} data-hue={tool.hue} className="-mr-1.5 ml-auto flex h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-hue-ink transition-colors hover:bg-raised-2"><ToolIcon slug={tool.slug} className="hidden size-4 sm:block" />{content.tool.offer}</Link>
+                <Link href={`/tools/${tool.slug}`} onClick={() => useDraft.getState().set(text)} data-hue={tool.hue} className="-mr-1.5 ml-auto flex h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] font-semibold text-hue-ink transition-colors hover:bg-raised-2"><ToolIcon slug={tool.slug} className="hidden size-4 sm:block" />{content.tool.offer}</Link>
               ) : null}
             </div>
           </div>

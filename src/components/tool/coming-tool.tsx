@@ -14,8 +14,8 @@ export function ComingTool({ tool }: { tool: Tool }) {
         <div className="mt-auto pt-6">
           <div className="rounded-2xl bg-hue/12 p-5">
             <p className="font-semibold text-hue-ink">This tool isn&apos;t finished yet</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">It arrives in phase {tool.phase} of 4 and will work {tool.guest ? "without an account" : "with a free account"}. The studio already turns links, numbers, Wi-Fi logins and text into codes.</p>
-            <Button asChild className="mt-4"><Link href="/">Make a code now</Link></Button>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">It arrives in phase {tool.phase} of 4 and will work {tool.guest ? "without an account" : "with a free account"}. QR studio and QRIS with amount are ready to use now.</p>
+            <Button asChild className="mt-4"><Link href="/tools/qr-studio">Open QR studio</Link></Button>
           </div>
         </div>
       </section>

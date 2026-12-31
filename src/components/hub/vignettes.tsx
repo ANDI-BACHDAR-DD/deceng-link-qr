@@ -1,5 +1,6 @@
 import { Check, Globe, MapPin, MessageCircle, Store, UserRoundPlus } from "lucide-react";
-import { codePath, type Shape } from "@/lib/qr/draw";
+import { dotsPath, marksPath } from "@/lib/qr/draw";
+import type { Shape } from "@/lib/qr/look";
 import { encode } from "@/lib/qr/matrix";
 import type { ToolSlug } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -19,7 +20,7 @@ function Codes() {
     <div className="grid h-full place-items-center">
       {STYLES.map(({ shape, ink, paper, place }) => (
         <div key={shape} className={cn("col-start-1 row-start-1 size-[136px] max-[359px]:size-[108px] rounded-2xl shadow-[0_14px_30px_-10px_rgb(0_0_0/0.55)] transition-transform duration-300 ease-out sm:size-[150px]", place)} style={{ background: paper }}>
-          <svg viewBox={box} className="size-full"><path d={codePath(matrix, shape)} fill={ink} fillRule="evenodd" /></svg>
+          <svg viewBox={box} className="size-full"><g fill={ink}><path d={marksPath(matrix.size, shape)} fillRule="evenodd" /><path d={dotsPath(matrix, shape)} /></g></svg>
         </div>
       ))}
     </div>
@@ -29,7 +30,7 @@ function Codes() {
 function Cashier() {
   return (
     <div className="mx-auto flex h-full max-w-[320px] flex-col justify-center">
-      <p className="text-center font-mono text-[40px] leading-none font-semibold tracking-[-0.05em] tabular-nums sm:text-[46px]"><span className="mr-2 align-[0.42em] text-lg tracking-normal text-muted">Rp</span>45.000</p>
+      <p className="text-center text-[42px] leading-none font-extrabold tracking-[-0.05em] tabular-nums sm:text-[50px]"><span className="mr-2 align-[0.42em] text-lg tracking-normal text-muted">Rp</span>45.000</p>
       <div className="mt-6 grid grid-cols-4 gap-1.5">
         {["+10k", "+25k", "+50k", "+100k"].map((amount) => <span key={amount} className={cn("rounded-xl py-3 text-center font-mono text-[13px] font-semibold transition-colors", amount === "+25k" ? "bg-hue/20 text-hue-ink" : "bg-well text-muted")}>{amount}</span>)}
       </div>
