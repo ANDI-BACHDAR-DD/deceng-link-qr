@@ -18,7 +18,7 @@ function Codes() {
   return (
     <div className="grid h-full place-items-center">
       {STYLES.map(({ shape, ink, paper, place }) => (
-        <div key={shape} className={cn("col-start-1 row-start-1 size-[136px] rounded-2xl shadow-[0_14px_30px_-10px_rgb(0_0_0/0.55)] transition-transform duration-300 ease-out sm:size-[150px]", place)} style={{ background: paper }}>
+        <div key={shape} className={cn("col-start-1 row-start-1 size-[136px] max-[359px]:size-[108px] rounded-2xl shadow-[0_14px_30px_-10px_rgb(0_0_0/0.55)] transition-transform duration-300 ease-out sm:size-[150px]", place)} style={{ background: paper }}>
           <svg viewBox={box} className="size-full"><path d={codePath(matrix, shape)} fill={ink} fillRule="evenodd" /></svg>
         </div>
       ))}
@@ -69,7 +69,7 @@ function Visits() {
 function Phone() {
   const row = "flex h-10 items-center gap-2.5 rounded-xl px-3 text-[12.5px] font-semibold [&_svg]:size-4";
   return (
-    <div className="mx-auto h-full w-[216px] overflow-hidden">
+    <div className="mx-auto h-full w-full max-w-[216px] overflow-hidden">
       <div className="flex min-h-full flex-col rounded-t-[34px] border-[7px] border-b-0 border-[#272c3b] bg-[#f6f7fb] px-3.5 pt-8 pb-5 text-[#10131d] shadow-[0_0_0_1px_rgb(255_255_255/0.08)] transition-transform duration-300 ease-out group-hover:translate-y-1.5">
         <div className="mx-auto grid size-16 place-items-center rounded-full bg-[#4338ca] text-xl font-extrabold text-white">KT</div>
         <p className="mt-3 text-center text-[16px] font-extrabold tracking-[-0.03em]">Kopi Tugu</p>
